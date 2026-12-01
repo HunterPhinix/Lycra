@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8ee" />
+    <meta name="description" content="LYCRA ব্যবসা ব্যবস্থাপনা" />
+    <title>LYCRA — আপনার ব্যবসা, আরও সহজ</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro" aria-label="LYCRA পরিচিতি">
+        <a class="brand" href="/" aria-label="LYCRA হোম">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>LYCRA</span>
+        </a>
+        <div class="intro-copy">
+          <span class="eyebrow">আপনার ব্যবসার বিশ্বস্ত সঙ্গী</span>
+          <h1>ব্যবসা বাড়ুক,<br /><em>চিন্তা কমুক।</em></h1>
+          <p>আপনার দোকানের হিসাব ও প্রতিদিনের কাজ শুরু হোক আরও সহজভাবে।</p>
+        </div>
+        <div class="leaf-art" aria-hidden="true">
+          <span class="leaf leaf-one"></span>
+          <span class="leaf leaf-two"></span>
+          <span class="leaf leaf-three"></span>
+          <span class="leaf-stem"></span>
+        </div>
+        <div class="intro-foot">স্মার্ট ব্যবসা। সুন্দর আগামী।</div>
+      </section>
+
+      <section class="auth-panel" aria-label="অ্যাকাউন্ট">
+        <div class="mobile-brand brand">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>LYCRA</span>
+        </div>
+
+        <div id="auth-view">
+          <div class="panel-heading">
+            <span class="eyebrow" id="form-eyebrow">আবার স্বাগতম</span>
+            <h2 id="form-title">আপনার অ্যাকাউন্টে<br />লগইন করুন</h2>
+            <p id="form-subtitle">আপনার ব্যবসা চালিয়ে যেতে তথ্য দিন।</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="লগইন অথবা নিবন্ধন">
+            <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true">লগইন</button>
+            <button class="tab" id="register-tab" type="button" role="tab" aria-selected="false">নতুন অ্যাকাউন্ট</button>
+          </div>
+
+          <div id="google-account" class="google-account" hidden></div>
+
+          <form id="login-form" class="form" novalidate>
+            <label for="user-id">ইউজার আইডি</label>
+            <input id="user-id" name="userId" autocomplete="username" placeholder="আপনার ইউজার আইডি" required />
+            <label for="login-password">পাসওয়ার্ড</label>
+            <div class="password-wrap">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড" required />
+              <button class="show-password" type="button" data-toggle-password="login-password" aria-label="পাসওয়ার্ড দেখান">দেখুন</button>
+            </div>
+            <button class="primary-button" type="submit"><span>লগইন করুন</span><span aria-hidden="true">→</span></button>
+          </form>
+
+          <form id="register-form" class="form" novalidate hidden>
+            <label for="shop-name">দোকানের নাম</label>
+            <input id="shop-name" name="shopName" autocomplete="organization" placeholder="আপনার দোকানের নাম" minlength="2" maxlength="100" required />
+            <label for="owner-name">মালিকের নাম</label>
+            <input id="owner-name" name="ownerName" autocomplete="name" placeholder="আপনার পুরো নাম" minlength="2" maxlength="100" required />
+            <label for="phone">WhatsApp নম্বর</label>
+            <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" maxlength="11" required />
+            <div id="password-field">
+              <label for="register-password">পাসওয়ার্ড</label>
+              <div class="password-wrap">
+                <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="কমপক্ষে ১২ অক্ষর" required />
+                <button class="show-password" type="button" data-toggle-password="register-password" aria-label="পাসওয়ার্ড দেখান">দেখুন</button>
+              </div>
+            </div>
+            <p class="form-hint" id="signup-email-hint" hidden></p>
+            <button class="primary-button" type="submit"><span>অ্যাকাউন্ট তৈরি করুন</span><span aria-hidden="true">→</span></button>
+          </form>
+
+          <div class="divider"><span>অথবা</span></div>
+          <a class="google-button" href="/api/auth/google/start">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.35 12.2c0-.7-.06-1.37-.18-2.02H12v3.83h5.23a4.48 4.48 0 0 1-1.94 2.94v2.4h3.14c1.84-1.7 2.92-4.2 2.92-7.15Z"/><path fill="#34A853" d="M12 21.7c2.64 0 4.86-.87 6.48-2.35l-3.14-2.4c-.87.58-1.98.93-3.34.93-2.56 0-4.73-1.73-5.51-4.06H3.25v2.47A9.78 9.78 0 0 0 12 21.7Z"/><path fill="#FBBC05" d="M6.49 13.82a5.88 5.88 0 0 1 0-3.74V7.61H3.25a9.78 9.78 0 0 0 0 8.68l3.24-2.47Z"/><path fill="#EA4335" d="M12 6.02c1.44 0 2.72.5 3.74 1.5l2.8-2.8A9.4 9.4 0 0 0 12 2.1a9.78 9.78 0 0 0-8.75 5.51l3.24 2.47C7.27 7.75 9.44 6.02 12 6.02Z"/></svg>
+            Google দিয়ে চালিয়ে যান
+          </a>
+          <p class="terms">চালিয়ে গেলে আপনি আমাদের ব্যবহারের শর্তে সম্মত হচ্ছেন।</p>
+        </div>
+
+        <div id="success-view" class="success-view" hidden>
+          <div class="success-icon" aria-hidden="true">✓</div>
+          <span class="eyebrow">সফলভাবে লগইন হয়েছে</span>
+          <h2 id="welcome-title">স্বাগতম!</h2>
+          <p id="welcome-detail"></p>
+          <div class="user-id-card">
+            <span>আপনার ইউজার আইডি</span>
+            <strong id="success-user-id"></strong>
+          </div>
+          <button id="logout-button" class="secondary-button" type="button">লগআউট</button>
+        </div>
+
+        <footer>© 2026 LYCRA · আপনার ব্যবসার সাথেই</footer>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+  </body>
+</html>

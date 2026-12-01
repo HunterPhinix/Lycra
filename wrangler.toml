@@ -1,0 +1,11 @@
+name = "lycra-auth-v1"
+main = "src/index.ts"
+compatibility_date = "2026-11-30"
+
+[assets]
+directory = "./src/client"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+MASTER_DB_URL = "libsql://lycra-hunterphinix.aws-ap-southeast-1.turso.io"
