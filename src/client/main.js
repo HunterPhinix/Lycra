@@ -122,6 +122,15 @@ document.querySelector("#logout-button").addEventListener("click", async () => {
 
 async function initialize() {
   const params = new URLSearchParams(window.location.search);
+  try {
+    const response = await fetch("/api/auth/google/enabled");
+    if (!response.ok) throw new Error("Google sign-in status unavailable");
+    const { enabled } = await response.json();
+    document.querySelector("#google-oauth").hidden = !enabled;
+  } catch {
+    showToast("Google sign-in status could not be loaded.");
+  }
+
   if (params.get("error") === "google") {
     showToast("Google দিয়ে লগইন করা যায়নি। আবার চেষ্টা করুন।");
     window.history.replaceState({}, "", "/");

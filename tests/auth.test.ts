@@ -10,7 +10,12 @@ describe("Google sign-in redirect", () => {
   it("uses the current app host when no redirect URI is configured", async () => {
     const url = new URL(
       await googleStart(
-        { MASTER_DB_URL: "", MASTER_DB_TOKEN: "", GOOGLE_CLIENT_ID: "client-id" },
+        {
+          MASTER_DB_URL: "",
+          MASTER_DB_TOKEN: "",
+          GOOGLE_CLIENT_ID: "client-id",
+          GOOGLE_OAUTH_ENABLED: "true"
+        },
         new Headers(),
         "https://lycra.example/"
       )
@@ -19,6 +24,21 @@ describe("Google sign-in redirect", () => {
     expect(url.searchParams.get("redirect_uri")).toBe(
       "https://lycra.example/api/auth/google/callback"
     );
+  });
+
+  it("rejects Google sign-in while OAuth is disabled", async () => {
+    await expect(
+      googleStart(
+        {
+          MASTER_DB_URL: "",
+          MASTER_DB_TOKEN: "",
+          GOOGLE_CLIENT_ID: "client-id",
+          GOOGLE_OAUTH_ENABLED: "false"
+        },
+        new Headers(),
+        "https://lycra.example/"
+      )
+    ).rejects.toThrow("Google sign-in is not configured");
   });
 });
 

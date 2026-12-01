@@ -13,6 +13,12 @@ const SESSION_SECONDS = 60 * 60 * 24 * 30;
 const GOOGLE_PENDING_SECONDS = 60 * 10;
 const PBKDF2_ITERATIONS = 310_000;
 
+export function isGoogleOAuthEnabled(
+  env: Pick<Env, "GOOGLE_OAUTH_ENABLED">
+): boolean {
+  return env.GOOGLE_OAUTH_ENABLED === "true";
+}
+
 type UserRecord = {
   id: string;
   user_id: string;
@@ -232,7 +238,9 @@ export async function register(
   request: Request,
   input: { shopName: string; ownerName: string; phone: string; password?: string }
 ): Promise<{ user: UserRecord; token: string } | undefined> {
-  const pendingToken = cookieValue(request, GOOGLE_PENDING_COOKIE);
+  const pendingToken = isGoogleOAuthEnabled(env)
+    ? cookieValue(request, GOOGLE_PENDING_COOKIE)
+    : undefined;
   let pending:
     | { email: string; google_subject: string; owner_name: string }
     | undefined;
@@ -334,7 +342,7 @@ export async function googleStart(
   headers: Headers,
   requestUrl: string
 ): Promise<string> {
-  if (!env.GOOGLE_CLIENT_ID) {
+  if (!isGoogleOAuthEnabled(env) || !env.GOOGLE_CLIENT_ID) {
     throw new Error("Google sign-in is not configured");
   }
   const redirectUri = googleRedirectUri(env, requestUrl);
@@ -434,15 +442,15 @@ export async function googleCallback(
   const cookies = [
     `${GOOGLE_STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`
   ];
+  if (!isGoogleOAuthEnabled(env)) {
+    throw new Error("Google sign-in is disabled");
+  }
   if (!state || !code || !stateCookie) throw new Error("Google sign-in expired");
   const [expectedState, nonce] = stateCookie.split(".");
   if (!expectedState || !nonce || expectedState !== state) {
     throw new Error("Google sign-in state mismatch");
   }
-  if (
-    !env.GOOGLE_CLIENT_ID ||
-    !env.GOOGLE_CLIENT_SECRET
-  ) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) {
     throw new Error("Google sign-in is not configured");
   }
   const redirectUri = googleRedirectUri(env, request.url);
@@ -495,6 +503,7 @@ export async function googlePending(
   env: Env,
   request: Request
 ): Promise<{ email: string; ownerName: string } | undefined> {
+  if (!isGoogleOAuthEnabled(env)) return undefined;
   const token = cookieValue(request, GOOGLE_PENDING_COOKIE);
   if (!token) return undefined;
   const pending = await queryOne(env, {

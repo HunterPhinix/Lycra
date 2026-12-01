@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import {
   currentUser,
   googleCallback,
+  isGoogleOAuthEnabled,
   googlePending,
   googleStart,
   login,
@@ -53,7 +54,8 @@ app.post("/api/auth/register", async (context) => {
     return context.json({ message: "তথ্যগুলো ঠিকভাবে পূরণ করুন।" }, 400);
   }
   const googleSignup = Boolean(
-    await googlePending(context.env, context.req.raw)
+    isGoogleOAuthEnabled(context.env) &&
+      await googlePending(context.env, context.req.raw)
   );
   const validation = validateRegistration(body, googleSignup);
   if (!validation.ok) {
@@ -139,6 +141,7 @@ app.post("/api/auth/logout", async (context) => {
 });
 
 app.get("/api/auth/google/start", async (context) => {
+  if (!isGoogleOAuthEnabled(context.env)) return context.notFound();
   try {
     const headers = new Headers();
     const redirect = await googleStart(
@@ -155,6 +158,7 @@ app.get("/api/auth/google/start", async (context) => {
 });
 
 app.get("/api/auth/google/callback", async (context) => {
+  if (!isGoogleOAuthEnabled(context.env)) return context.notFound();
   try {
     const result = await googleCallback(
         context.env,
@@ -176,12 +180,17 @@ app.get("/api/auth/google/callback", async (context) => {
 });
 
 app.get("/api/auth/google/pending", async (context) => {
+  if (!isGoogleOAuthEnabled(context.env)) return context.notFound();
   const pending = await googlePending(context.env, context.req.raw);
   if (!pending) {
     return context.json({ message: "Google নিবন্ধনের সময় শেষ হয়েছে।" }, 401);
   }
   return context.json({ pending });
 });
+
+app.get("/api/auth/google/enabled", (context) =>
+  context.json({ enabled: isGoogleOAuthEnabled(context.env) })
+);
 
 app.get("*", (context) => context.env.ASSETS.fetch(context.req.raw));
 

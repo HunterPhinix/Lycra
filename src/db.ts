@@ -6,6 +6,7 @@ export type Env = {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   GOOGLE_REDIRECT_URI?: string;
+  GOOGLE_OAUTH_ENABLED?: string;
 };
 
 type TursoValue = { type: string; value?: string | number | null };

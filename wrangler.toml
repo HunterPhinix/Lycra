@@ -9,3 +9,4 @@ run_worker_first = true
 
 [vars]
 MASTER_DB_URL = "libsql://lycra-hunterphinix.aws-ap-southeast-1.turso.io"
+GOOGLE_OAUTH_ENABLED = "false"
